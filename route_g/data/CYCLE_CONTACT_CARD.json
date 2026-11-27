@@ -1,0 +1,23 @@
+{
+  "id": "G-R16",
+  "date": "2026-11-28",
+  "cycle_A": "001011",
+  "cycle_B_same": "001011",
+  "cycle_B_reversed": "110100",
+  "cycle_size": 6,
+  "ones_per_cycle": 3,
+  "ring_J_over_t": 1,
+  "ring_Delta_over_t": 2,
+  "contact_g_over_t": 1,
+  "wave_number_times_spacing_over_pi": 0.5,
+  "relative_energy_above_band_bottom_over_t": 2,
+  "origin_preparation": "Independent uniform classical mixtures over six cyclic origins for A and B in both runs",
+  "reversal_convention": "Literal reversal of B, 001011 -> 110100. Reversal about the same initial bit is obtained by mapping j to 5-j, which preserves the uniform origin ensemble.",
+  "particle_labels": "Conserved guide labels distinguish A and B",
+  "incident_mode": "Left incidence in the relative coordinate. Dispersion Erel/t=2-2 cos(k). Identical leads on both ends.",
+  "exits": ["left reflection", "right transmission"],
+  "contact": "g times the product of the two current occupation projectors at x=0 through 5",
+  "cursor_transport": "A forward relative hop from x to x+1 advances both six-position read heads by f(x+1)-f(x), f(x)=min(6,max(0,x)). A reverse hop applies the inverse permutation.",
+  "units": "t sets energy, lattice spacing sets length. Band centre and coupling fixed for the main comparison.",
+  "scope": "Elastic two-body relative-coordinate model with a motion-locked contact registry. Ring words and cursor motion are declared physical inputs."
+}

@@ -1,8 +1,21 @@
 # Roadmap: Another Physics First-Principles Audit
 
-Last updated: 2026-10-15
+Last updated: 2026-11-28
 
 ## Current Route-G priority: relational/emergent time (2026-09-23)
+
+**G-R16 six-event contact (2026-11-28).** Two equal-energy cyclic orders
+give different elastic exit probabilities when both bodies sample a local
+density contact along a six-site encounter. With the same incident energy,
+coupling and 36 equally weighted initial registrations, reversing B increases
+transmission from 125/162 to 47/60. The difference vanishes through second
+order in the coupling and when both bodies are reversed. This comparison
+closes the contact calculation for a rigid ordered encounter. Testing the
+mechanical assumption tying the event order to relative displacement is the
+next physics question. Controller costs are an implementation side branch.
+G-R15 was committed and pushed first as `77555ce`.
+[Derivation in the existing TeX](route_g/tex/route_g_event_links.tex) ·
+[Route-G roadmap](route_g/ROADMAP.md).
 
 **G-R15 event memory (2026-10-15):** G-R14 was committed/pushed first as
 `7cd615b`. One persistent memory qubit exchanges excitations with equal-gap

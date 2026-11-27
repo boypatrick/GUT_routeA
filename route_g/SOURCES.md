@@ -1,7 +1,20 @@
 # Route G sources and interpretation ledger
 
-Ledger updated: 2026-10-15. Last external-source review: 2026-10-15.
-Current mainline: event-link rule and memory; controller calibration is an implementation side branch.
+Ledger updated: 2026-11-28. Current mainline: elastic contact between event
+cycles. Controller calibration is an implementation side branch.
+
+## G-R16 Six-event contact
+
+Chen's discussion of compatible events (§1.9, final paper linked below)
+motivates asking whether internal order can change an interaction outcome.
+The six-bit motifs, rigid encounter geometry, local occupation product and
+choice of incident energy are model hypotheses in G-R16. The fractions in
+the scattering comparison come from the six-site calculation.
+
+M. Ballesteros, G. Franco Córdova and H. Schulz-Baldes treat discrete
+Schrödinger scattering for finite-support potentials with plane-wave
+transfer matrices. This supplies background for the stationary scattering
+method. [Original research paper](https://arxiv.org/abs/2004.13099).
 
 ## G-R15 Resonant exchange and a persistent memory
 

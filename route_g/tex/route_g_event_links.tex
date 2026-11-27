@@ -7,9 +7,9 @@
 \newcommand{\bra}[1]{\langle#1|}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Var}{\operatorname{Var}}
-\title{Route G-R14--G-R15: Event Links and Memory\\Clock Rate, Loop Phase and Coherence}
+\title{Route G-R14--G-R16\\Event Links, Memory and Elastic Contact}
 \author{A finite candidate with a common-rate test and an explicit memory rule}
-\date{15 October 2026}
+\date{G-R14 and G-R15: 15 October 2026\qquad G-R16: 28 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,6 +26,9 @@ single scalar density. It does not derive physical time or the original
 paper's full theory. G-R15, in Sections 6--9, derives intermediate memory
 from resonant excitation exchange. The occupation $p$ remains common;
 one additional, shared interaction strength fixes the memory correlation.
+G-R16 introduces a two-body collision between six-event motifs. Reversing
+one motif at fixed energy and coupling changes the mean transmission by
+$19/1620$ for the specified contact geometry.
 \end{abstract}
 
 \section{Inputs and one microscopic rule}
@@ -600,4 +603,216 @@ balanced rate is the priority, then check its finite visibility band.
 Noncommuting record probes are needed only for a later quantum-specific
 claim. Controller costs remain a parallel implementation task, not a
 prerequisite for this completed finite mechanism.
+\newpage
+\section{G-R16: elastic contact between two six-event motifs}\label{gr16}
+Take six binary event labels $a_i$ on a cycle, $i\in\mathbb Z/6$, with
+$\sum_i a_i=3$. They specify material sites in this model. Define a
+diagonal isolated-ring Hamiltonian by its value on each configuration,
+\begin{equation}
+ H_{\rm ring}(a)=J\sum_i\mathbf 1_{a_i\ne a_{i+1}}
+      +\Delta\sum_i\mathbf 1_{a_i=a_{i+1}=a_{i+2}}.
+\end{equation}
+Counting the $\binom63=20$ configurations modulo cyclic shifts gives
+\begin{center}
+\begin{tabular}{lrr}\toprule
+representative & multiplicity & energy\\\midrule
+\texttt{000111}&6&$2J+2\Delta$\\
+\texttt{010101}&2&$6J$\\
+\texttt{001011}&6&$4J$\\
+\texttt{001101}&6&$4J$\\\bottomrule
+\end{tabular}
+\end{center}
+At $\Delta>J>0$ the last two rows are the ground-state sectors. Write
+$w=\texttt{001011}$ and $w^R=\texttt{110100}$, a cyclic shift of the
+fourth representative. Keep A in $w$ and prepare B in either $w$ or $w^R$.
+Both rings have energy $4J$ in every run. Each has a marked site and an
+independent, uniformly distributed initial offset $s,u\in\mathbb Z/6$.
+Reversal at a fixed mark reverses the order of B's labels. Our printed
+reverse word differs from a mark-preserving convention by a fixed cyclic
+shift, which permutes the uniformly averaged offsets.
+
+\paragraph{The contact geometry.}
+The two mobile bodies occupy distinguishable parallel guides, with cell
+coordinates $x_A,x_B\in\mathbb Z$ and spacing set to one. Let
+$j=x_B-x_A$. In the six-cell encounter window $1\le j\le6$, the
+contact registers the facing sites $(s+j-1,u+j-1)$ modulo six.
+This specified relation between relative displacement and site index
+is a microscopic assumption. A backward step retraces the contact
+registry. There is a single facing pair at any one separation. Write
+$\hat n^A_i,\hat n^B_i$ for their binary occupation projectors. The
+same local contact energy applies at each of the six registries,
+\begin{equation}
+ V= g\sum_{j=1}^6 \Pi_j\,\hat n^A_{s+j-1}\hat n^B_{u+j-1},\qquad
+ \Pi_j=\sum_{x_B-x_A=j}\ket{x_A,x_B}\bra{x_A,x_B}.\label{gr16contact}
+\end{equation}
+The interaction reads one site from each ring at the current contact.
+In a fixed occupation sector its value is $V_j=g c_j$ with
+$c_j=a_{s+j-1}b_{u+j-1}$ inside the window and $c_j=0$ outside.
+Its microscopic range is the specified six-cell encounter length in
+relative space. The Hamiltonian commutes with every material occupation,
+so the motifs act as rigid ordered patterns throughout this test.
+
+\paragraph{Relative motion and the two exits.}
+Let $S_h$ translate body $h$ by one cell. The complete time-independent
+Hamiltonian is
+\begin{equation}
+ H=H_{\rm ring}(A)+H_{\rm ring}(B)+
+ t_0\sum_{h=A,B}(2I-S_h-S_h^\dagger)+V,\qquad t_0>0.
+\end{equation}
+Simultaneous translation of the two bodies conserves their total lattice
+momentum $K$. At $K=0$ a state depends only on $j$, and each of the two
+one-body hops contributes to hopping between $j$ and $j+1$. With
+$t=2t_0$, subtraction of the constant $8J$ gives
+\begin{equation}
+ E_{\rm rel}\psi_j=(2t+g c_j)\psi_j-t(\psi_{j-1}+\psi_{j+1}),\qquad
+ E_{\rm rel}(k)=2t(1-\cos k)\quad (c_j=0).\label{gr16sch}
+\end{equation}
+Fix $J=t,\ \Delta=2t,\ g=t$ and $k=\pi/2$. The incident pair has
+$E_{\rm tot}=8J+2t$ for both preparations. An incoming left-lead wave
+in relative space leaves with either $-k$ (reflection) or $+k$
+(transmission). The two guide labels distinguish which body emerges with
+each momentum, including when both motifs have the same internal pattern.
+The full Hamiltonian is real and Hermitian. Complex conjugation reverses
+the momenta, and its inverse evolution undoes an encounter. At fixed
+energy, reversing a completed scattering experiment generally requires
+the coherent time reverse of both outgoing waves.
+
+\paragraph{Local realization of the registry.}
+The offsets in Eq.~\eqref{gr16contact} can be initial states of two contact
+pointers rather than setting-dependent parameters of the interaction.
+Put $x=j-1$ and let $U\ket{i,l}=\ket{i+1,l+1}$ (indices modulo six).
+For a rightward hop $x\to x+1$ attach $U$ if $0\le x<6$, and the identity
+otherwise; for a leftward hop attach the adjoint. At $0\le x<6$ the only
+contact energy of pointer state $\ket{i,l}$ is $g a_i b_l$. Thus the
+hopping rule does not inspect even one bit, and the contact inspects only
+the facing pair. To reduce this local Hamiltonian, set
+$f(x)=\min(6,\max(0,x))$ and write the physical pointer state in the
+frame $U^{f(x)}\ket{s,u}$. A forward hop now preserves $(s,u)$ because its
+pointer shift is $U^{f(x+1)-f(x)}$. The diagonal potential in this frame
+is exactly $g a_{s+x}b_{u+x}$ inside the encounter. Since $U^6=I$,
+the two asymptotic pointer frames agree. This gives the same two exits
+in each conserved registration sector, without any external step clock.
+
+\newpage
+\section{Exact orientation comparison at fixed incident energy}
+Use unit incident amplitude, reflected amplitude $r$ and transmitted
+amplitude $\mathfrak t$. For the identical left and right leads their
+probabilities are $\mathcal R=|r|^2$ and $\mathcal T=|\mathfrak t|^2$.
+With $h=g/t$ define
+\begin{equation}
+ M_j=\begin{pmatrix}2\cos k+h c_j&-1\\1&0\end{pmatrix},\qquad
+ M=M_6\cdots M_1=\begin{pmatrix}A&B\\C&D\end{pmatrix}.
+\end{equation}
+Equation~\eqref{gr16sch} transports $(\psi_1,\psi_0)^T$ to
+$(\psi_7,\psi_6)^T$ by $M$. In the traveling-wave basis
+$P_k=\left(\begin{smallmatrix}e^{\ii k}& e^{-\ii k}\\1&1\end{smallmatrix}\right)$,
+put $L=P_k^{-1}MP_k$. The boundary condition is
+$L(1,r)^T=(\mathfrak t e^{6\ii k},0)^T$.
+Each $M_j$ is real with determinant one, implying
+$|L_{22}|^2-|L_{21}|^2=1$, $r=-L_{21}/L_{22}$ and
+$\mathfrak t=e^{-6\ii k}/L_{22}$. This proves flux conservation for
+every offset. At $k=\pi/2$,
+\begin{equation}
+ \mathcal T=\frac{4}{(A+D)^2+(B-C)^2}=\frac4{d(h)},\qquad
+ \mathcal R=1-\mathcal T.\label{gr16trans}
+\end{equation}
+Enumerate $(s,u)\in(\mathbb Z/6)^2$ with the same product measure
+for both preparations. The integer-polynomial denominators in
+Eq.~\eqref{gr16trans} have the following exact multiplicities.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+$d(h)$ & $(w,w)$ & $(w,w^R)$\\\midrule
+$4$&0&6\\
+$4+h^2$&24&6\\
+$4+4h^2$&0&6\\
+$4+h^4$&6&18\\
+$4+h^2+4h^4$&4&0\\
+$4+h^2-2h^4+h^6$&2&0\\\midrule
+total&36&36\\\bottomrule
+\end{tabular}
+\end{center}
+For instance, each row follows by starting with $(A,B,C,D)=(1,0,0,1)$
+and replacing it by $(hc_j A-C,hc_j B-D,A,B)$ for the next occupied
+or empty contact. Averaging $4/d(1)$ with the displayed multiplicities gives
+\begin{equation}
+ \begin{array}{c|cc}
+  &\langle\mathcal T\rangle&\langle\mathcal R\rangle\\\hline
+  (w,w)&125/162&37/162\\
+  (w,w^R)&47/60&13/60
+ \end{array}
+ \qquad
+ \boxed{\langle\mathcal T\rangle_{w,w^R}-
+        \langle\mathcal T\rangle_{w,w}=19/1620.}\label{gr16contrast}
+\end{equation}
+All 36 preparations contribute to each row. The difference is about
+$1.173$ percentage points of the incident flux. Real reciprocal scattering
+has the same transmission under reversal of an entire potential. Reversing
+both rings reverses the six-site profile up to relabeling the offsets,
+so this comparison measures relative order.
+
+\paragraph{The leading orientation contrast is exactly zero.}
+The term at $h=0$ is unity for both transmissions. Expanding the exact
+histogram about the common free point gives
+\begin{align}
+ \langle\mathcal T\rangle_{w,w}&=1-\tfrac5{24}h^2-\tfrac7{96}h^4+O(h^6),\\
+ \langle\mathcal T\rangle_{w,w^R}&=1-\tfrac5{24}h^2+\tfrac5{96}h^4+O(h^6).
+\end{align}
+Their first difference is $h^4/8$. The leading weak-scattering test
+alone would therefore give a null orientation result. The primary
+fixture is evaluated with the exact transfer matrices at $h=1$.
+
+\paragraph{Separating order from the number of site contacts.}
+Let $N_c=\sum_j c_j$. Both ensembles have $\langle N_c\rangle=3/2$.
+For $(w,w)$ the multiplicities at $N_c=(0,1,2,3)$ are $(0,24,6,6)$.
+For $(w,w^R)$ they are $(6,6,24,0)$. To compare order at equal integrated
+barrier strength $gN_c$ (in lattice units), condition on $N_c=2$.
+The six same-order configurations have $\mathcal T=4/5$. Of the 24
+opposite-order configurations, 18 have $\mathcal T=4/5$ and six have
+$\mathcal T=1/2$. The two conditional means are $4/5$ and $29/40$,
+a difference of $-3/40$. Thus the full contrast in
+Eq.~\eqref{gr16contrast} depends on both contact-number statistics
+and propagation between occupied sites. The two conditional samples have
+different weights; their difference is not an additive contribution to
+the unconditional contrast.
+
+There is a simple physical reason for the conditional result. Write $M_0$
+and $M_1$ for a free and an occupied cell at $k=\pi/2$. With two barriers
+$d$ cells apart, exterior free propagation changes no probabilities. The
+remaining transfer is $M_1M_0^{d-1}M_1$ with $M_0^2=-I$. For odd $d$
+this is $\pm M_1^2$; for even $d$ it is $\pm M_1M_0M_1$.
+Inserting each into Eq.~\eqref{gr16trans} gives
+\[
+ \mathcal T_{\rm odd}=\frac{4}{4+h^4},\qquad
+ \mathcal T_{\rm even}=\frac{4}{4+4h^2}.
+\]
+At $h=1$ these are $4/5$ and $1/2$. The propagation between two identical
+local contacts is therefore sufficient to distinguish some preparations.
+
+\paragraph{Independent numerical check.}
+The verifier also solves six complex site equations directly, without
+transfer matrices. For $z=e^{\ii k}$ let the tridiagonal matrix $D$ have
+off-diagonals one and diagonal
+$D_{ll}=-2\cos k-hc_l+z(\delta_{l1}+\delta_{l6})$. Put
+$P=(e_1,e_6)$, with $e_l$ the unit site vectors. Eliminating the two
+free leads supplies the source $(z-z^{-1})P$. The on-shell scattering
+matrix in endpoint phase conventions is
+$S=(z-z^{-1})P^T D^{-1}P-I_2$. For all 72 orientation/offset cases the
+maximum absolute difference in transmission probability between the direct
+solve and the exact rational result was below $5\times10^{-16}$; every
+entry of $S^\dagger S-I_2$ was also below this tolerance. A separate
+$8\cdot 6^2=288$ state finite-matrix check verifies the pointer-frame
+identity including both edges of the encounter. These are model checks,
+not experimental uncertainties.
+
+\paragraph{Which physical claim the collision tests.}
+The effect resides in repeated elastic scattering in a finite contact with
+a specified registry. The diagonal ring dynamics preserve the two internal
+ground energies and their occupations. Moreover $w^R$ is the binary
+complement of $w$ up to a cyclic offset. With these two six-site patterns,
+the ports cannot identify reversal independently of bit complementation.
+An independent calibration of which material label carries the contact,
+or a larger motif where these operations give distinct preparations,
+would resolve this ambiguity. The assigned six-cell registry and frozen
+motifs leave the formation and propagation of an elementary particle as
+open physical questions.
 \end{document}

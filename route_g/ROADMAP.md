@@ -2,16 +2,12 @@
 
 Created: 2026-09-22
 G1 verified and PDF visually reviewed: 2026-09-23
-Current priority (2026-10-15): G-R15 event memory from resonant excitation
-exchange, with the same p and one derived memory law for all probes.
-The Hamiltonian-level mechanism and complete joint readout are bounded-done;
-actual device realization and independent occupation/correlation calibration
-remain open. G-R14 was committed/pushed first as `7cd615b`.
-No independent rate/phase/noise fits are allowed. Arbitrary-p clock
-universality remains rejected for this candidate; memory narrows the
-balanced p=1/2 readable band. G-R13 controller calibration stays an OPEN
-implementation side branch, not a prerequisite. No new pulse scan or
-autonomous-trigger claim is introduced.
+Current priority (2026-11-28) is the contact physics of two six-event cycles.
+G-R16 gives an exact relative-orientation contrast in elastic reflection
+and transmission. The contact geometry specifies how the bodies successively
+bring their event sites together. G-R15's clock and memory calculation is
+archived at `77555ce`. G-R13 controller calibration is an open implementation
+side branch.
 G-R4–G-R8 are retained physical comparison models. Their missing data and
 apparatus calibration are not prerequisites for this event-network line.
 No physical time, mass spectrum or universal density law is claimed.
@@ -26,6 +22,56 @@ Keep all input assumptions and claimed interpretations visible.
 Do not import arbitrary particle-specific radii, projectors or mass shifts.
 Do not turn every unfinished UV detail into another prerequisite paper.
 No existing P54 parameters, fits or regression results are changed.
+
+## G-R16 Elastic contact of two six-event cycles (2026-11-28)
+
+**Bounded-done.** The half-filled six-site ring with an interface cost J and a
+cost Δ per uniform triple has two lowest cyclic orders for Δ>J>0. Both have
+energy 4J and every count-only window measurement has the same distribution
+under reversal. The scattering comparison prepares these motifs in two
+distinguishable bodies. The first checkpoint of this stage was the successful
+push of G-R15 at `77555ce`.
+
+- In the six-site encounter only the two occupations currently facing each
+  other interact, with energy g if both are active. Relative displacement
+  advances the contact site on each ring and a backward displacement retraces
+  it. This mechanical constraint is a physical input. The Hamiltonian is
+  static and real. Both leads have the same hopping and the same internal
+  thresholds. At zero center-of-mass momentum the relative hopping is t,
+  the incident energy above the relative band bottom is 2t and g=t.
+- Hold A at `001011` and reverse B. Initial origins on both rings are
+  uniformly and independently distributed. The 36 probabilities in each
+  preparation give mean transmission 125/162 and 47/60, respectively.
+  Reflection drops by the same 19/1620. Neither exit requires an internal
+  energy change.
+- The zero difference in reflected flux at second order in g/t, the equal
+  exit probabilities upon reversing both rings, and the exact g=0 limit
+  are controls. Restricted to registrations with exactly two double
+  occupations, transmission changes from 4/5 to 29/40. Their weights differ
+  between preparations. Both the number and the arrangement of active
+  contacts matter to the unconditional result.
+- For this six-site pair the reversed order is also the bit complement up
+  to the choice of origin. Physical 0/1 labels are fixed by the occupation
+  coupling. This experiment resolves the two preparations. Separating a
+  direction change from a physical label swap would require a different pair.
+
+Verification: exact integer-polynomial transfer and an independent complex
+boundary solve agree on all 72 orientation/origin cases (maximum absolute
+transmission-probability discrepancy below 5e-16). With two active contacts,
+their spacing alone gives T=4/5 for odd separation and T=1/2 for even
+separation at this incident energy and coupling. G-R16 passes 32/32 model
+checks; the 29 Route-G verifiers pass 7,082/7,082 in total.
+
+**Next physical test.** Examine a contact in which the two internal event
+positions can slip relative to displacement, then sum over the resulting
+outgoing internal channels. The present calculation establishes how order
+can affect a two-body exit in the rigid limit. Particle masses and autonomous
+event timing remain open. Controller costs stay on the implementation branch.
+
+[Derivation in the open TeX](tex/route_g_event_links.tex) ·
+[fixed inputs](data/CYCLE_CONTACT_CARD.json) ·
+[verifier](code/verify_gr16_cycle_contact.py) ·
+[result](output/gr16_cycle_contact.md) · [per-origin data](output/gr16_cycle_contact.json).
 
 ## G-R15 A Hamiltonian mechanism for event memory (2026-10-15)
 
