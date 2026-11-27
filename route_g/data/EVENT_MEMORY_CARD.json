@@ -1,0 +1,29 @@
+{
+  "id": "G-R15",
+  "date": "2026-10-15",
+  "checkpoint": "7cd615b",
+  "status": "specified Hamiltonian mechanism, not a calibrated device or emergent physical time",
+  "parent_card": "data/EVENT_LINK_CARD.json",
+  "memory_state": "tau_p=diag(1-p,p); persistent memory M and every fresh reservoir qubit R have the SAME occupation p and no energy-basis coherence",
+  "probe_gate": "U(Q)=exp(-i*a*Q tensor P_M), unchanged a and probe charges from G-R14",
+  "exchange_H": "hbar*J*(sigma_plus_M*sigma_minus_R + sigma_minus_M*sigma_plus_R)",
+  "exchange_order": "probe, exchange with R1, probe, exchange with R2, probe; outgoing reservoirs never return",
+  "resonance": "M and R have the same bare gap epsilon; exchange preserves epsilon*(P_M+P_R)",
+  "main_Jtau_over_pi": 0.25,
+  "endpoint_controls_Jtau_over_pi": [0.0, 0.5],
+  "p_fixtures": [0.25, 0.5],
+  "events": 3,
+  "probe_order": ["clock_A", "clock_B", "loop_path"],
+  "total_probe_charge": "Q=q_A*P_A+q_B*P_B+P_loop, with q_A=1/4 and q_B=1/2",
+  "independent_memory_input": "J*tau, fixed before probe readout; kappa=cos(J*tau)^2 is derived, not fitted separately to each observable",
+  "calibration": "p=<P_M>; kappa=(<P_1 P_2>-p^2)/(p*(1-p)) for 0<p<1, or determine J*tau independently",
+  "thermal_scope": "For a Gibbs reservoir with epsilon>0, p=1/(1+exp(beta*epsilon)); p=1/2 requires beta*epsilon=0 or an explicitly engineered unpolarized supply",
+  "added_assumptions": ["persistent memory and initially diagonal reservoirs", "resonant exchange Hamiltonian", "nonoverlapping ordered gates", "no return of outgoing reservoir qubits", "reservoir supply is not free or autonomous"],
+  "derived": ["T=kappa*I+(1-kappa)*pi*ones_row with pi=(1-p,p)", "stationary mean p and lag covariance p*(1-p)*kappa^d", "one characteristic functional for every clock, loop and joint measurement", "balanced three-event loop W=(3*(1+kappa)^2-4)/8", "memory-dependent readable phase band"],
+  "not_claimed": ["p alone determines memory", "the pure G-R14 reservoir can be substituted without rechecking exchange", "loop equals product of marginal links at nonzero memory", "thermal derivation of arbitrary universal time slowing", "quantum-only reduced statistics", "irreversible decoherence", "autonomous timing or a measured hardware cost"],
+  "preserved_sha256": {
+    "code/verify_gr14_event_links.py": "ee83523ca9277d5d2b219b5b82ad8b38b8b2e96c34e01c3e8303624bf7bb2afe",
+    "data/EVENT_LINK_CARD.json": "a953aa56da7d933921e932f7fddfbe74b2e0876ff45de4e08fb3b1f006b60fe3",
+    "output/gr14_event_links.json": "97b7da9d73784c444a6b2e6c1946132d2e6637f4e0ceb27c9590302fc1d6c796"
+  }
+}

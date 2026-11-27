@@ -4,6 +4,29 @@ Last updated: 2026-10-15
 
 ## Current Route-G priority: relational/emergent time (2026-09-23)
 
+**G-R15 event memory (2026-10-15):** G-R14 was committed/pushed first as
+`7cd615b`. One persistent memory qubit exchanges excitations with equal-gap
+fresh reservoir qubits, all at the same diagonal occupation p. The exact
+Hamiltonian gives kappa=cos²(J tau), T=kappa I+(1-kappa) pi 1^T, and one
+characteristic functional for two clocks and a loop probe. Fix J tau=pi/4;
+no memory or phase parameter is fitted separately by probe. Occupation and
+lag-one covariance can independently calibrate p and kappa.
+At p=1/2 the loop changes from −1/8 (fresh) to +11/32 (main exchange),
+while both individual clock visibilities fall. The common-rate readable
+band narrows; generic p still does not yield universal clock slowing.
+All joint X/Y outcomes agree between a full 64-state unitary and the derived
+transfer law. Same-p coherent reservoirs give different results, so the
+diagonal preparation assumption is essential. 374 new checks and all
+7,048/7,048 across 28 verifiers pass. G-R14 code/card/result hashes remain
+unchanged. Sections 6–9 were appended to the SAME open TeX, which passes
+the built-in compiler; no separate PDF was exported. The existing PDF is
+the older G-R14 snapshot. The finite Hamiltonian mechanism is bounded-done,
+not device calibration, event-order emergence or quantum-only time.
+Next independently constrain a physical memory/reservoir and test the full
+joint table, or establish a protected unpolarized supply. Controller costs
+remain an implementation side branch. See [same TeX](route_g/tex/route_g_event_links.tex)
+and [Route-G roadmap](route_g/ROADMAP.md).
+
 **G-R14 event links (2026-10-15):** calibration intake was committed/pushed
 first as `f51f18e`. One binary-register gate now gives mean event progress,
 actual clock phase rates, a three-link loop and their coherence from the
@@ -17,8 +40,8 @@ Joint clock/loop coherence supplies an additional prediction, not a product
 of separately fitted marginals. All 223 new checks and 6,672/6,672 checks
 across 27 verifiers pass; five-page TeX/PDF complete. Old G-R9/G-R13 hashes
 are unchanged. The finite model is bounded-done, not emergent seconds or
-a proof of Chen's theory. Next constrain event memory and shared-probe
-responses; alternatively justify a protected balanced event rule if exact
+a proof of Chen's theory. Its then-next memory/shared-probe step is now
+addressed by G-R15 at Hamiltonian level; alternatively justify a protected balanced event rule if exact
 clock universality is essential. Controller costs are an implementation
 side branch. See [G-R14 derivation](route_g/tex/route_g_event_links.tex)
 and [current Route-G roadmap](route_g/ROADMAP.md).

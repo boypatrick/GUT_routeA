@@ -1,6 +1,6 @@
 # G-R4: physical thermal source and cross-transition test
 
-Status: bounded-source-audit-done. Checks: 102/102.
+Status: bounded-source-audit-done. Checks: 103/103.
 No fitted parameters or new experimental data.
 
 ## Selected source and independently fixed sign

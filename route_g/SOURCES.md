@@ -3,6 +3,33 @@
 Ledger updated: 2026-10-15. Last external-source review: 2026-10-15.
 Current mainline: event-link rule and memory; controller calibration is an implementation side branch.
 
+## G-R15 Resonant exchange and a persistent memory
+
+- F. Ciccarello, G. M. Palma and V. Giovannetti,
+  [Collision-model-based approach to non-Markovian quantum dynamics](https://doi.org/10.1103/PhysRevA.87.040103),
+  Phys. Rev. A 87, 040103(R) (2013). Primary abstract checked on 2026-10-15.
+  It establishes a collision-model framework in which bath interactions
+  introduce memory and interpolate between memoryless and single-ancilla
+  limits. Our particular persistent-memory XY exchange, stationary binary
+  transfer law and three-probe tests are not attributed to that paper.
+- The 2022 collision-model review already listed below was rechecked for
+  framework provenance. No experimental platform, measured coupling, bath
+  polarization or controller efficiency is imported from it.
+
+G-R15 specifies equal-gap memory/reservoir qubits, an excitation-conserving
+exchange Hamiltonian, diagonal stationary reservoirs with common occupation p,
+ordered nonoverlapping interactions and no return of outgoing reservoirs.
+The additional J tau is fixed to pi/4 for the main test; endpoint controls
+are not a fit. The transition matrix, occupation covariance, characteristic
+functional, finite-count cumulants, balanced loop polynomial and all joint
+readout probabilities are derived in Sections 6–9 of the existing TeX.
+The Gibbs occupation formula identifies a possible reservoir interpretation,
+not a prediction of p or physical time. The p=1/2 fixture needs a declared
+unpolarized supply or beta epsilon=0. Same-p coherent reservoirs are explicitly
+shown not to be interchangeable. Quantum-specific time, actual hardware
+realization and irreversible memory are not established by these sources
+or by the finite calculation.
+
 ## G-R14 Event links and the memory rule
 
 - F. Ciccarello, S. Lorenzo, V. Giovannetti and G. M. Palma,

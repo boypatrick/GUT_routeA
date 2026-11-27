@@ -2,15 +2,16 @@
 
 Created: 2026-09-22
 G1 verified and PDF visually reviewed: 2026-09-23
-Current priority (2026-10-15): G-R14 event links, with one rule determining
-clock response, loop interference and coherence. The finite model is
-bounded-done; arbitrary-p universal fractional clock rate is rejected
-for this model, while the balanced p=1/2 case works on a readable phase band.
-Next constrain inter-event memory and joint responses without independent
-rate/phase/noise fits. G-R13 controller calibration is an OPEN implementation
-side branch, not a prerequisite. Keep its pulse fixed; no hardware result
-or autonomous trigger is claimed. Calibration intake was committed/pushed
-first as `f51f18e` before starting G-R14.
+Current priority (2026-10-15): G-R15 event memory from resonant excitation
+exchange, with the same p and one derived memory law for all probes.
+The Hamiltonian-level mechanism and complete joint readout are bounded-done;
+actual device realization and independent occupation/correlation calibration
+remain open. G-R14 was committed/pushed first as `7cd615b`.
+No independent rate/phase/noise fits are allowed. Arbitrary-p clock
+universality remains rejected for this candidate; memory narrows the
+balanced p=1/2 readable band. G-R13 controller calibration stays an OPEN
+implementation side branch, not a prerequisite. No new pulse scan or
+autonomous-trigger claim is introduced.
 G-R4–G-R8 are retained physical comparison models. Their missing data and
 apparatus calibration are not prerequisites for this event-network line.
 No physical time, mass spectrum or universal density law is claimed.
@@ -25,6 +26,72 @@ Keep all input assumptions and claimed interpretations visible.
 Do not import arbitrary particle-specific radii, projectors or mass shifts.
 Do not turn every unfinished UV detail into another prerequisite paper.
 No existing P54 parameters, fits or regression results are changed.
+
+## G-R15 A Hamiltonian mechanism for event memory (2026-10-15)
+
+Status: **bounded-done for the specified microscopic model and joint predictions**.
+The existing open TeX is extended in place as Sections 6–9. No new document,
+tab or exported PDF is created. The stored five-page PDF remains the G-R14
+checkpoint, not the new derivation; use the editor's compiled TeX preview.
+
+1. **One memory, one reservoir occupation.** Keep a=2pi/3, q_A=1/4,
+   q_B=1/2 and U(Q)=exp(-i a Q tensor P_M). All three simultaneous probes
+   use Q=q_A P_A+q_B P_B+P_loop. One persistent qubit M and incoming
+   reservoir qubits share tau_p=diag(1-p,p). This diagonal reservoir supply
+   replaces the G-R14 pure supply explicitly; it is not an innocuous change
+   once excitation exchange is allowed.
+2. **Derive memory from a physical interaction.** Equal-gap qubits interact
+   through H_MR=hbar J(sigma+_M sigma-_R+h.c.), conserving their total bare
+   excitation energy. Trace each outgoing reservoir, which never returns.
+   The exact reduced population rule is T=kappa I+(1-kappa) pi 1^T,
+   pi=(1-p,p), kappa=cos²(J tau). Fix J tau=pi/4, hence kappa=1/2.
+   Zero/full exchange are endpoint controls, not a parameter scan. J tau
+   is one additional microscopic input shared by all probes, not determined
+   by p or independently fitted to each response.
+3. **Calibrate before probe fits.** Mean occupation remains p and lag-d
+   covariance is p(1-p)kappa^d. These two occupation observables determine
+   p and kappa for 0<p<1. All subsequent responses follow from
+   F(x_1,...,x_n)=1^T D(x_n)T...T D(x_1)pi. Full three-probe density
+   matrices and every X/Y joint outcome are calculated from this rule.
+   At p=1/4, kappa=1/2, J_Aloop=.466143377−.085629538i;
+   multiplying marginal coherences incorrectly gives .393127920−.206260097i.
+4. **Memory changes which signal remains readable.** At p=1/2,
+   W=[3(1+kappa)^2−4]/8: fresh W=−1/8, main exchange W=11/32,
+   no exchange W=1. The phase changes at kappa=2/sqrt(3)−1, where
+   visibility vanishes and phase is undefined. The main clock visibilities
+   fall to .820340113 and .378886114, while loop visibility increases.
+   The balanced half-rate band shrinks to |aq|<2 asin[1/(1+kappa)].
+   Generic p still fails common fractional phase rate. The old Gram identity
+   remains correct, but its product of marginal links is not this correlated loop.
+5. **Preparation and interpretation limits.** A same-p coherent-reservoir
+   countercheck changes the final probe state by Frobenius norm .076823935.
+   Reservoir coherence must therefore be specified. For a positive-gap Gibbs
+   supply, p=1/(1+exp(beta epsilon)); p=1/2 is not selected at finite positive
+   beta epsilon. The commuting probes admit an exact classical binary Markov
+   description. No quantum-only time mechanism, physical seconds, irreversible
+   decay, autonomous control, Ei/Ed identification or hardware cost is proved.
+
+**Verification:** 374/374 new checks, **7,048/7,048 across 28 verifiers**.
+The independent 64-state unitary includes two clocks, a path, the persistent
+memory and both outgoing reservoirs. It agrees with the derived transfer
+law for the entire probe state and all 8 outcomes in each of 8 X/Y settings.
+G-R14 code/card/result hashes stay unchanged. G-R3/G-R4 reports acquire
+the new verifier-preservation check and associated hash bookkeeping only.
+The existing TeX passes the built-in compiler; no separate PDF export or
+new PDF visual-review claim is made in this turn.
+
+**Next bounded choices:** independently specify/calibrate a physical memory
+and reservoir, then test the joint table with p and the lag correlation fixed
+in advance. Negative or non-geometric occupation correlations reject this
+particular exchange-and-fresh-reservoir mechanism. Alternatively, establish
+a symmetry-protected unpolarized supply if balanced clock universality is
+the priority. Noncommuting probes are a later requirement only for a
+quantum-specific claim. Controller costs remain a side branch; no long
+mathematical prerequisite or further pulse scan follows automatically.
+
+Artifacts: [same TeX, Sections 6–9](tex/route_g_event_links.tex),
+[memory card](data/EVENT_MEMORY_CARD.json), [verifier](code/verify_gr15_event_memory.py),
+[results](output/gr15_event_memory.md), [all joint probabilities](output/gr15_event_memory.json).
 
 ## G-R14 One event rule and its common-rate boundary (2026-10-15)
 
@@ -72,7 +139,7 @@ G-R9/G-R13 code/card/result hashes are unchanged. G-R3/G-R4 reports gain
 only the new verifier-preservation check. Five-page TeX compiles; final
 PDF is reviewed on every page. No new measurements or pulse scan are used.
 
-**Next bounded choices:** prioritize an independently specified event-memory
+**Historical next choices, addressed at Hamiltonian level by G-R15:** prioritize an independently specified event-memory
 mechanism and its joint clock/loop test using the same measured occupation p.
 Failure of the rank-two loop relation, joint coherence or rate pair rejects
 this candidate under its stated preparation; do not refit separate responses.
@@ -82,7 +149,7 @@ the binary rule explicitly. Do not invent p(Ed), infer physical seconds from
 n, or promote Route-F gates. The finite calculation itself is finished.
 
 Artifacts: [input card](data/EVENT_LINK_CARD.json),
-[derivation](tex/route_g_event_links.tex), [PDF](output/pdf/route_g_event_links.pdf),
+[derivation, now with G-R15 continuation](tex/route_g_event_links.tex), [G-R14-only PDF snapshot](output/pdf/route_g_event_links.pdf),
 [verifier](code/verify_gr14_event_links.py),
 [results](output/gr14_event_links.md), [numeric record](output/gr14_event_links.json).
 

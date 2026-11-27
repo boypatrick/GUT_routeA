@@ -7,13 +7,13 @@
 \newcommand{\bra}[1]{\langle#1|}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Var}{\operatorname{Var}}
-\title{Route G-R14: One Event Rule for Clock Rate,\\Loop Phase and Coherence}
+\title{Route G-R14--G-R15: Event Links and Memory\\Clock Rate, Loop Phase and Coherence}
 \author{A finite candidate with a common-rate test and an explicit memory rule}
 \date{15 October 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-One binary event register couples to the sum of all probe charges.
+In G-R14, one binary event register couples to the sum of all probe charges.
 A single occupation probability determines clock drift, phase noise,
 and a three-link interference amplitude. They cannot be fitted independently.
 The common mean event rate is not generally a common fractional clock rate;
@@ -23,7 +23,9 @@ Keeping the same register around the loop instead of using fresh registers
 changes the answer from a nontrivial complex amplitude to exactly one.
 This identifies inter-event memory as physical information missing from a
 single scalar density. It does not derive physical time or the original
-paper's full theory.
+paper's full theory. G-R15, in Sections 6--9, derives intermediate memory
+from resonant excitation exchange. The occupation $p$ remains common;
+one additional, shared interaction strength fixes the memory correlation.
 \end{abstract}
 
 \section{Inputs and one microscopic rule}
@@ -316,4 +318,286 @@ Phys. Rev. A 60, 3397 (1999),
 \href{https://arxiv.org/abs/quant-ph/9907080}{arXiv:quant-ph/9907080}.
 \end{thebibliography}
 \endgroup
+
+\newpage
+\section{G-R15: a persistent memory with resonant exchange}\label{gr15}
+Sections 1--5 retain the G-R14 candidate. We now replace its prescribed
+fresh/reused choice by a Hamiltonian mechanism, without changing $a$,
+$q_A$, $q_B$, or the probe gate. One persistent memory qubit $M$ meets
+successive reservoir qubits $R_\ell$. After each exchange the outgoing
+reservoir never returns. This is an explicit physical assumption, not
+an inference from a single-event marginal. Repeated-interaction models
+provide the general framework~\cite{collision}.
+
+\paragraph{States and Hamiltonians.}
+Use the same occupation $p$ for the memory and every incoming reservoir:
+\begin{equation}
+ \tau_p=\begin{pmatrix}1-p&0\\0&p\end{pmatrix},\qquad
+ H_0^{MR}=\epsilon(P_M+P_R),\qquad
+ H_{MR}=\hbar J(\sigma_+^M\sigma_-^R+\sigma_-^M\sigma_+^R),
+ \label{exchangeH}
+\end{equation}
+where $\sigma_+=\ket1\bra0$ and the gaps are equal. In the interaction
+picture the exchange lasts $\tau$ and gives, with $\theta=J\tau$,
+\begin{equation}
+ V_\theta=\begin{pmatrix}
+ 1&0&0&0\\0&\cos\theta&-\ii\sin\theta&0\\
+ 0&-\ii\sin\theta&\cos\theta&0\\0&0&0&1
+ \end{pmatrix},\qquad [H_{MR},H_0^{MR}]=0.\label{exchangeV}
+\end{equation}
+This follows by squaring the exchange matrix on the single-excitation
+subspace, where it is $\hbar J X$; the zero- and two-excitation states
+are fixed. Thus bare memory--reservoir energy is conserved exactly,
+without a weak-coupling or Markov approximation to this gate.
+
+The probe interaction is $H_{SM}=\hbar g Q\otimes P_M$, applied for
+$t_g$ with $gt_g=a$. All three probes use
+\begin{equation}
+ Q=q_A P_A+q_B P_B+P_L,
+ \qquad U_{\rm total}=U_3 V_{MR_2}U_2 V_{MR_1}U_1,\label{sequence15}
+\end{equation}
+with identities on unused factors. This sequence is supplied; the
+laboratory control durations $t_g,\tau$ do not derive physical time
+from events. Nonoverlap of the gates and the reservoir supply are inputs.
+Bare-energy conservation does not establish zero switching, preparation
+or reset cost. These remain in the controller implementation side branch.
+
+\paragraph{The reservoir preparation is substantive.}
+$\tau_p$ replaces the pure register supply of Section 1 explicitly.
+Its diagonal entries reproduce the same one-event channel, but reservoir
+coherence cannot in general be ignored once exchanges occur. An untouched
+purifier may be supplied if a globally pure description is desired.
+For a positive-gap Gibbs reservoir,
+\begin{equation}
+ p=(1+e^{\beta\epsilon})^{-1}.
+\end{equation}
+Our $p=1/4$ fixture corresponds to $\beta\epsilon=\log3$; $p=1/2$
+requires $\beta\epsilon=0$ or an explicitly engineered unpolarized supply.
+No finite positive temperature at fixed positive gap is claimed to select
+exact balance. No physical gap or hardware has been calibrated here.
+
+\paragraph{Memory retention is derived, not another response fit.}
+Tracing $R$ after Eq.~\eqref{exchangeV} sends a memory population $u$
+to $\kappa u+(1-\kappa)p$, where
+\begin{equation}
+ \boxed{\kappa=\cos^2(J\tau)},\qquad
+ T=\begin{pmatrix}1-(1-\kappa)p&(1-\kappa)(1-p)\\
+ (1-\kappa)p&1-(1-\kappa)(1-p)\end{pmatrix}
+ =\kappa I+(1-\kappa)\pi\mathbf1^T,\quad
+ \pi=\binom{1-p}{p}.\label{transition15}
+\end{equation}
+Columns of $T$ are the conditional next-memory probabilities.
+The main setting is fixed at $J\tau=\pi/4$, hence $\kappa=1/2$;
+$J\tau=0,\pi/2$ are no-exchange and full-exchange controls only.
+$p$ alone cannot determine the additional interaction strength $J\tau$.
+
+\newpage
+\section{Exact memory reduction and one characteristic functional}
+The transition law applies also when the probe is correlated with $M$.
+Suppose $\rho_{SM}=\sum_m\rho_m\otimes\ket m\bra m$, initially
+$\rho_m=\pi_m\rho_S$. A probe gate changes its blocks to
+\begin{equation}
+ \rho_m\longmapsto e^{-\ii amQ}\rho_m e^{\ii amQ};\qquad
+ \rho'_m=\sum_{l=0}^1T_{ml}\rho_l\quad\hbox{after exchange}.\label{blocks15}
+\end{equation}
+To prove the second equality, apply $V_\theta$ to each diagonal input
+$\ket l\bra l\otimes\tau_p$. The two single-excitation amplitudes
+have probabilities $\cos^2\theta,\sin^2\theta$; their cross terms
+have orthogonal reservoir labels and disappear on tracing $R$.
+The memory remains block diagonal, so induction proves closure after
+every event. No probe coherence has been thrown away in this argument.
+
+For arbitrary event-dependent probe phase differences $x_\ell$, let
+$D(x)=\operatorname{diag}(1,e^{-\ii x})$. Equation~\eqref{blocks15} gives
+\begin{align}
+ \mathcal F_{p,\kappa}(x_1,\ldots,x_n)
+ &=\mathbf1^T D(x_n)T D(x_{n-1})\cdots T D(x_1)\pi\label{functional15}\\
+ &=\sum_{m_1,\ldots,m_n}\pi_{m_1}
+   \prod_{\ell=1}^{n-1}T_{m_{\ell+1},m_\ell}
+   e^{-\ii\sum_\ell x_\ell m_\ell}.\nonumber
+\end{align}
+Each coefficient is a nonnegative normalized history probability.
+Consequently the probe channel is a mixture of unitary phase histories
+and is completely positive and trace preserving for every input, not
+just the tested plus states. Define
+$\chi_n(x)=\mathcal F_{p,\kappa}(x,\ldots,x)$. For a fixed $Q$,
+\begin{equation}
+ \rho_{ij}(n)=\chi_n\big(a(q_i-q_j)\big)\rho_{ij}(0).\label{allchannels15}
+\end{equation}
+All clock, loop and joint responses use this one functional. In particular
+$\kappa=0$ gives $\chi_n=F_p(x)^n$ and $\kappa=1$ gives $F_p(nx)$,
+recovering both G-R14 limits. At intermediate retention, a constant
+single-step clock rate cannot simply be raised to the $n$th power.
+
+\paragraph{Independent occupation calibration.}
+Since $T\pi=\pi$ and
+$\mathbb E[m_{j+d}\mid m_j]=p+\kappa^d(m_j-p)$,
+\begin{align}
+ \mathbb E m_j&=p,&
+ \operatorname{Cov}(m_j,m_{j+d})&=p(1-p)\kappa^d,\label{cov15}\\
+ \mathbb E K_n&=np,&
+ \Var K_n&=p(1-p)\left[n+2\sum_{d=1}^{n-1}(n-d)\kappa^d\right].
+\end{align}
+Thus $p$ and $\kappa$ can be determined from occupation and lag-one
+covariance before fitting any clock or loop signal. For $0<p<1$,
+$\kappa=\operatorname{Cov}(m_j,m_{j+1})/[p(1-p)]$.
+An unread occupation measurement between completed collisions leaves
+the block state in Eq.~\eqref{blocks15} unchanged. It need not be
+inserted during exchange, and its hardware cost is not assumed zero.
+
+\paragraph{Memory does not repair generic clock universality.}
+Let $Y_j=m_j-p$. The binary identity
+$Y_j^2=(1-2p)Y_j+p(1-p)$ and conditional expectation above give
+$\mathbb E[Y_iY_jY_k]=p(1-p)(1-2p)\kappa^{k-i}$ for $i\le j\le k$.
+Summing repeated and distinct indices yields
+\begin{equation}
+ \operatorname{cum}_3(K_3)=p(1-p)(1-2p)(3+12\kappa+12\kappa^2).
+\end{equation}
+On the phase branch connected to zero, the three-event fractional advance is
+\begin{equation}
+ R_q^{(3)}=-\frac{\arg\chi_3(aq)}{3aq}
+ =p-\frac{p(1-p)(1-2p)(1+2\kappa)^2}{6}(aq)^2+O((aq)^4).
+ \label{rate15}
+\end{equation}
+For $0\le\kappa\le1$, exact common rate on an open charge band still
+requires $p=0,1/2,1$. This is a finite-interval phase advance, not an
+instantaneous frequency per laboratory second.
+
+\newpage
+\section{Three-event solution and simultaneous clock--loop readout}
+Write $A=T_{00}$, $B=T_{10}$, $C=T_{01}$, $D=T_{11}$ and
+$s=p(1-p)(1-\kappa)$. Enumerating the eight histories gives the
+probabilities of $K_3=k$:
+\begin{align}
+ w_0&=(1-p)A^2,&w_1&=s(2A+C),&
+ w_2&=s(2D+B),&w_3&=pD^2,\label{weights15}\\
+ \chi_3(x)&=\sum_{k=0}^3w_k e^{-\ii kx},&\sum_k w_k&=1.\nonumber
+\end{align}
+For example, the histories $100,010,001$ have weights $pCA$,
+$(1-p)BC$, $(1-p)AB$; stationarity $pC=(1-p)B=s$ gives $w_1$.
+The other coefficients follow in the same way.
+
+At $p=1/2$, put $b=(1+\kappa)/2$. Then $w_0=w_3=b^2/2$ and
+$w_1=w_2=(1-b^2)/2$, hence the exact factorization
+\begin{align}
+ \chi_3(x)&=e^{-3\ii x/2}\cos(x/2)
+       [1-(1+\kappa)^2\sin^2(x/2)],\label{balanced15}\\
+ W_\kappa:=\chi_3(2\pi/3)&=\boxed{\frac{3(1+\kappa)^2-4}{8}}.\label{loop15}
+\end{align}
+Thus the main $\kappa=1/2$ gives $W=11/32$ rather than the fresh value
+$-1/8$. The loop changes sign at
+$\kappa_*=2/\sqrt3-1$: visibility is zero there, so the phase is
+undefined at the crossing. No phase parameter has been adjusted.
+The first positive clock visibility zero is
+\begin{equation}
+ x_*(\kappa)=2\arcsin\frac1{1+\kappa}.
+\end{equation}
+Only for $|aq|<x_*$ does Eq.~\eqref{balanced15} give the connected
+readable half-rate band. At the main setting $x_*=1.459455312$;
+the band is narrower than G-R14's $\pi$. Memory can reduce individual
+clock visibility while increasing loop visibility.
+
+\paragraph{Do not transfer the Gram constraint to a correlated loop.}
+The original three-ray Gram identity remains correct, but it concerns
+$z^3$. The correlated physical loop is $W_\kappa=\chi_3(a)$, generally
+not $z^3$. A violation of that identification at nonzero $\kappa$
+does not violate Gram positivity or refute the original algebra.
+
+\paragraph{All probes in the same run.}
+Use $Q$ in Eq.~\eqref{sequence15}, start all three probes in plus states,
+and order the basis as $\ket{A,B,L}$. Then
+\begin{equation}
+ \rho_{ij}=\frac18\chi_3\big(a(q_i-q_j)\big),\qquad
+ q_{ABL}=q_A A+q_B B+L.\label{rho15}
+\end{equation}
+Marginal coherences are $C_A=\chi_3(aq_A)$, $C_B=\chi_3(aq_B)$,
+$W=\chi_3(a)$. After tracing B, the joint A--loop coherence is
+\begin{align}
+ J_{AL}&=4(\rho_{AL})_{11,00}=\chi_3(a(q_A+1)),\label{joint15}\\
+ \langle X_A X_L-Y_A Y_L\rangle&=\Re J_{AL},\qquad
+ \langle Y_A X_L+X_A Y_L\rangle=\Im J_{AL}.\nonumber
+\end{align}
+It is not generally $C_AW$. For analyzer phases $\varphi_j$ and outputs
+$s_j=\pm1$, the complete normalized probability law is
+\begin{equation}
+ P(s_A,s_B,s_L\mid\boldsymbol\varphi)=
+ \sum_{k=0}^3w_k\prod_{j=A,B,L}
+ \frac{1+s_j\cos(kaq_j+\varphi_j)}2,\qquad q_L=1.\label{born15}
+\end{equation}
+This follows by projecting the phase-shifted product state in each
+history onto $(\ket0+s_j e^{\ii\varphi_j}\ket1)/\sqrt2$.
+No success selection or independent detector noise is inserted.
+
+\newpage
+\section{G-R15 numerical validation and physical scope}
+The independent calculation retains two clocks, one path probe,
+the persistent memory and both outgoing reservoirs: $2^6=64$ states.
+It multiplies the exact matrix exponentials in Eq.~\eqref{sequence15},
+then traces the three environmental qubits. All 64 entries of the probe
+density matrix agree with Eq.~\eqref{rho15}. The verifier also checks
+all eight outcomes for every combination of X/Y analyzers, energy
+conservation, complete positivity, inverse evolution, stationary
+occupation, lag correlations, and both G-R14 endpoint limits.
+All 374 new checks pass; the complete 28-verifier regression has
+7048 passing checks and no failures. G-R14 code, card and result hashes
+are preserved. Numerical small-argument refinements test the expansion
+coefficient without changing the main clock charges or exchange gate.
+
+For the fixed main $J\tau=\pi/4$, the predictions are:
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$p$&$R_A^{(3)}$&$R_B^{(3)}$&$|C_A|$&$|C_B|$&$W$\\\midrule
+$1/4$&.231629158&.161355706&.868024374&.585325201&$.507812500-.060892411\ii$\\
+$1/2$&.500000000&.500000000&.820340113&.378886114&$11/32$\\\bottomrule
+\end{tabular}
+\end{center}
+At $p=1/4$, the joint prediction is
+\begin{equation}
+ J_{AL}=.466143377-.085629538\ii,\qquad
+ C_AW=.393127920-.206260097\ii.
+\end{equation}
+At $p=1/2$, the fresh reference has clock visibilities
+$(.901221065,.649519053)$ and $W=-1/8$. No exchange gives
+$(.707106781,0)$ and $W=1$; the second clock has no readable phase,
+so no fractional rate is assigned to it. The coherent phase of a
+zero-visibility signal must not be used to rescue a clock-rate claim.
+
+\paragraph{A preparation countercheck.}
+Keeping the same $p=1/4$ and exchange but changing the two incoming
+reservoirs from $\tau_p$ to $\ket{r_p}\bra{r_p}$ changes the final
+three-probe state by Frobenius norm $0.076823935$. The main initial
+memory stays $\tau_p$ in both runs. Thus specifying only $p$ is not
+sufficient unless the reservoir coherence assumption is also verified.
+This countercheck is not an extra fit or a second proposed main mechanism.
+
+\paragraph{What this step closes.}
+An explicit excitation-conserving Hamiltonian now generates the event
+memory and the common characteristic functional. The same calibrated
+$p$ and $J\tau$ govern every marginal and joint observable. There is
+no distinct memory strength for each clock or a separately chosen loop
+phase. A single $p$ cannot determine a Hamiltonian's exchange strength;
+that independent input is exposed and can be calibrated by Eq.~\eqref{cov15}.
+The gate sequence, stationary reservoir supply and common probe coupling
+are still postulates, not a measured apparatus or a derivation of event order.
+
+\paragraph{What it does not close.}
+For these commuting probes the mechanism has an exact classical binary
+Markov description. These data cannot establish a uniquely quantum
+origin of time. The joint unitary is reversible; loss of access to outgoing
+reservoirs does not prove fundamental irreversibility. Physical seconds,
+$E_d$, gravity and particle masses remain un-derived. In particular,
+thermal occupation does not provide a mechanism for arbitrary universal
+time dilation: generic $p$ still fails Eq.~\eqref{rate15}'s common-rate test.
+
+\paragraph{Next bounded tests.}
+First specify an actual memory/reservoir realization and independently
+measure occupation and its lag covariance. With those fixed, compare
+the entire joint law~\eqref{born15}, without refitting $p$, $\kappa$ or
+noise by channel. Non-geometric or negative occupation correlations
+would reject this specific fresh-reservoir exchange mechanism.
+Alternatively specify a symmetry-protected unpolarized supply if exact
+balanced rate is the priority, then check its finite visibility band.
+Noncommuting record probes are needed only for a later quantum-specific
+claim. Controller costs remain a parallel implementation task, not a
+prerequisite for this completed finite mechanism.
 \end{document}
