@@ -2,12 +2,11 @@
 
 Created: 2026-09-22
 G1 verified and PDF visually reviewed: 2026-09-23
-Current priority (2026-11-28) is the contact physics of two six-event cycles.
-G-R16 gives an exact relative-orientation contrast in elastic reflection
-and transmission. The contact geometry specifies how the bodies successively
-bring their event sites together. G-R15's clock and memory calculation is
-archived at `77555ce`. G-R13 controller calibration is an open implementation
-side branch.
+Current priority (2026-11-28) is how the order of six events affects a
+two-body collision. G-R17 completes the inclusive two-exit test with mobile
+internal positions. G-R16, the exact rigid limit, was committed and pushed
+first at `341abc9`; G-R15's memory calculation is archived at `77555ce`.
+G-R13 controller calibration remains an implementation side branch.
 G-R4–G-R8 are retained physical comparison models. Their missing data and
 apparatus calibration are not prerequisites for this event-network line.
 No physical time, mass spectrum or universal density law is claimed.
@@ -22,6 +21,61 @@ Keep all input assumptions and claimed interpretations visible.
 Do not import arbitrary particle-specific radii, projectors or mass shifts.
 Do not turn every unfinished UV detail into another prerequisite paper.
 No existing P54 parameters, fits or regression results are changed.
+
+## G-R17 Slip of both cycles at fixed collision energy (2026-11-28)
+
+**Bounded-done.** At one fixed slip strength, reversing B increases the
+inclusive transmission from 0.6780585070 to 0.6860272634, i.e. by **0.796876
+percentage points**. The outgoing measurement has exactly two outcomes. It
+does not read the internal energy, the cursor positions, or the outgoing speed.
+
+- Keep the G-R16 contact, motif energies, guides, and relative hopping.
+  At any relative separation, each cursor can also hop one site in either
+  direction on its own cycle. The corresponding positive ring Laplacian
+  has coefficient s=t/8 in both leads and in the collision. The motifs
+  remain fixed; the cursors do not. The added term supplies no external work.
+- Keep g=t and total energy 10t for *every* collision. The two free cursors
+  share internal energy between 0 and t. The incident relative kinetic
+  energy is 2t minus that amount. Use the same incoherent, equal-flux
+  mixture over all 36 incoming modes in both preparations; do not assign
+  equal wave amplitudes to modes of different speed. All 36 final modes
+  propagate on each side. At zero slip the mixture is exactly the G-R16
+  mixture over 36 initial origins, in a different basis.
+- The **unconditional transmitted weights** for changed internal energy
+  are 0.076490702 and 0.087725856 before/after reversing B. For unchanged
+  internal energy they are 0.601567805 and 0.598301407. Selecting only
+  unchanged energy would give the opposite sign. Degenerate rotations at
+  the same energy count as unchanged. These are a diagnostic partition,
+  not extra exits or a filter in the main comparison.
+- Exact no-slip recovery: 125/162 and 47/60, difference 19/1620. All lead
+  velocities remain nonzero near s=0 and the retarded boundary system is
+  nonsingular, so continuity also guarantees a nonzero interval of positive
+  slip with positive contrast. Switching off contact gives T=1 for either
+  order even at nonzero slip. Reversing both preserves the total transmission;
+  it need not preserve left-incident energy-resolved branching.
+- Independent finite-boundary, transfer-matrix, and 54-active-contact
+  outgoing-resolvent formulations check the result. No holding force,
+  detector response, pulse, or mass parameter is fitted.
+
+Verification: 43/43 G-R17 checks, 7,127/7,127 across 30 Route-G verifiers.
+All 72 frozen orientation/origin transmission probabilities recover their
+individual G-R16 values. The complete flux matrix in each finite-slip run
+agrees with each independent solver to within 4e-15 per element.
+
+**Next physical decision.** The nonzero inclusive signal no longer requires
+a rigid cursor. Its sign does depend on counting energy-changing events in
+this fixture. For an observable comparison, specify a two-port detector's
+acceptance versus outgoing momentum independently of the motif and test the
+prediction with *that same response* for both preparations. If the question
+instead is whether the contrast identifies reversal specifically, the G-R16
+bit-complement ambiguity still calls for independently marked site labels.
+Neither direction requires a slip sweep. Controller costs stay separate.
+
+[Full derivation in the existing TeX](tex/route_g_event_links.tex) ·
+[fixed inputs](data/SLIPPING_CYCLES_CARD.json) ·
+[verifier](code/verify_gr17_slipping_cycles.py) ·
+[independent contact resolvent](code/gr17_contact_resolvent.py) ·
+[result](output/gr17_slipping_cycles.md) · [numerical diagnostics](output/gr17_slipping_cycles.json).
 
 ## G-R16 Elastic contact of two six-event cycles (2026-11-28)
 
@@ -62,7 +116,7 @@ their spacing alone gives T=4/5 for odd separation and T=1/2 for even
 separation at this incident energy and coupling. G-R16 passes 32/32 model
 checks; the 29 Route-G verifiers pass 7,082/7,082 in total.
 
-**Next physical test.** Examine a contact in which the two internal event
+**Follow-up (completed in G-R17 above).** Examine a contact in which the two internal event
 positions can slip relative to displacement, then sum over the resulting
 outgoing internal channels. The present calculation establishes how order
 can affect a two-body exit in the rigid limit. Particle masses and autonomous

@@ -1,0 +1,21 @@
+{
+  "id": "G-R17",
+  "date": "2026-11-28",
+  "motif_A": "001011",
+  "motif_B_same": "001011",
+  "motif_B_reversed": "110100",
+  "t": 1,
+  "J_over_t": 1,
+  "Delta_over_t": 2,
+  "E_total_over_t": 10,
+  "g_over_t": 1,
+  "s_over_t": 0.125,
+  "continuity_control_s_over_t": 0.000001,
+  "slip_choice": "Single finite value t/8: the total free internal bandwidth 8s=t is below the available energy 2t, and all 36 modes propagate with nonzero speed. Not fitted or scanned.",
+  "registry": "A rightward relative hop carries both pointers forward on the six links leaving x=0,...,5. Backward hops carry the inverse. At x=0,...,5 the only contact energy is g times the product of the two local active occupations; no other site-dependent slip or orientation parameters.",
+  "internal_hamiltonian": "At every x including both free leads, add s times the sum of independent nearest-neighbour periodic pointer Laplacians. The patterns themselves remain rigid.",
+  "input": "At K=0 and the same total energy use the uniform incoherent mixture of the 36 left-incident, unit-flux internal modes; longitudinal momentum depends on internal energy. It is the identity density in unit-flux mode space, not equal amplitudes or a thermal rotor preparation.",
+  "exits": ["transmitted relative flux", "reflected relative flux"],
+  "unread": "Trace over all 36 outgoing internal modes separately at each exit.",
+  "units": "Energies in t, lattice spacing and hbar set to one; the two guide labels are distinguishable as in G-R16."
+}

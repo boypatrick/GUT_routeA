@@ -4,6 +4,18 @@ Last updated: 2026-11-28
 
 ## Current Route-G priority: relational/emergent time (2026-09-23)
 
+**G-R17 two moving internal positions (2026-11-28).** G-R16 was committed
+and pushed first as `341abc9`. Both event cursors now hop independently
+before, during and after contact. At fixed total energy 10t, local coupling
+g=t and slip s=t/8, summing every outgoing internal mode gives transmission
+0.6780585070 before and 0.6860272634 after reversing B. Counting only
+events with unchanged internal energy would reverse the sign. The exactly
+solvable no-slip limit and the zero-contact and simultaneous-reversal null
+tests are preserved. Next distinguish an ideal inclusive detector from a
+calibrated momentum-dependent acceptance; controller cost stays separate.
+[Derivation](route_g/tex/route_g_event_links.tex) ·
+[Route-G roadmap](route_g/ROADMAP.md) · [numerics](route_g/output/gr17_slipping_cycles.md).
+
 **G-R16 six-event contact (2026-11-28).** Two equal-energy cyclic orders
 give different elastic exit probabilities when both bodies sample a local
 density contact along a six-site encounter. With the same incident energy,

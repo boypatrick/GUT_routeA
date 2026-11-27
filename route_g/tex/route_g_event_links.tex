@@ -7,9 +7,9 @@
 \newcommand{\bra}[1]{\langle#1|}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Var}{\operatorname{Var}}
-\title{Route G-R14--G-R16\\Event Links, Memory and Elastic Contact}
+\title{Route G-R14--G-R17\\Event Links, Memory and Two-Cycle Scattering}
 \author{A finite candidate with a common-rate test and an explicit memory rule}
-\date{G-R14 and G-R15: 15 October 2026\qquad G-R16: 28 November 2026}
+\date{G-R14 and G-R15: 15 October 2026\\G-R16 and G-R17: 28 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,7 +28,11 @@ from resonant excitation exchange. The occupation $p$ remains common;
 one additional, shared interaction strength fixes the memory correlation.
 G-R16 introduces a two-body collision between six-event motifs. Reversing
 one motif at fixed energy and coupling changes the mean transmission by
-$19/1620$ for the specified contact geometry.
+$19/1620$ for the specified contact geometry. G-R17 permits each contact
+pointer to hop freely around its own motif, even at fixed separation.
+At fixed total energy we sum over all internal final states in each port.
+With free pointer hopping $s=t/8$, reversing B increases inclusive
+transmission by $0.007969$.
 \end{abstract}
 
 \section{Inputs and one microscopic rule}
@@ -815,4 +819,234 @@ or a larger motif where these operations give distinct preparations,
 would resolve this ambiguity. The assigned six-cell registry and frozen
 motifs leave the formation and propagation of an elementary particle as
 open physical questions.
+
+\newpage
+\section{G-R17: two independently slipping event positions}\label{gr17}
+G-R16 ties progression around both motifs to the relative displacement.
+We change just this dynamical assumption: while $x$ is fixed, either
+pointer can now move to either neighboring event, without the other
+pointer moving. The six material labels are still conserved; it is the
+position on each motif which becomes dynamical. No measurement of either
+pointer is required to define the two exits.
+
+\paragraph{Hamiltonian in the physical pointer frame.}
+Set the lattice spacing and $\hbar$ to one. The Hilbert space at fixed
+center-of-mass momentum zero and fixed prepared motifs is
+$\ell^2(\mathbb Z)\otimes\mathbb C^6\otimes\mathbb C^6$. Write
+$S_A\ket{i,l}=\ket{i+1,l}$ and $S_B\ket{i,l}=\ket{i,l+1}$, modulo six,
+$U=S_A S_B$, and $L_h=2I-S_h-S_h^\dagger$. For both the free leads and
+the interaction region define the pointer energy
+\[
+ H_p=s(L_A+L_B),\qquad s=t/8 .
+\]
+Here $s$ is a hopping energy, not an initial offset. Write
+$N_{ab}\ket{i,l}=a_i b_l\ket{i,l}$, $f(x)=\min(6,\max(0,x))$,
+$W_x=U^{f(x+1)-f(x)}$, and $\chi_x=\mathbf 1_{0\le x\le5}$.
+In the physical (mounted) pointer frame the complete Hamiltonian is
+\begin{align}
+ H={}&8J I+\sum_x\ket{x}\bra{x}\otimes(2tI+H_p+g\chi_x N_{ab})
+ \nonumber\\[-1mm]
+ &-t\sum_x\big(\ket{x+1}\bra{x}\otimes W_x
+                 +\ket{x}\bra{x+1}\otimes W_x^\dagger\big).
+ \label{gr17mounted}
+\end{align}
+The slip matrix is the same for both rings, is independent of every
+bit, and is present asymptotically. Only a local occupation product enters
+the contact. Each forward hop has its inverse and the Hamiltonian is real,
+Hermitian and independent of time. The evolution is reversible and
+conserves $H$, not the pointer energy or the kinetic energy separately.
+
+Let $G=\sum_x\ket{x}\bra{x}\otimes U^{f(x)}$. Since $[H_p,U]=0$,
+conjugation by $G$ removes the shifts on the spatial links and leaves
+$H_p$ unchanged. Also $U^6=I$, so $G$ is the identity in both leads.
+With $E=E_{\rm tot}-8J$ the equation for $G^\dagger\Psi$ reads
+\begin{align}
+ E\psi_x&=(2tI+H_p+V_x)\psi_x-t(\psi_{x-1}+\psi_{x+1}),
+ \nonumber\\
+ V_x\ket{i,l}&=g\chi_x a_{i+x}b_{l+x}\ket{i,l}. \label{gr17eq}
+\end{align}
+Indices on $a,b$ are cyclic. The space-dependent change of labels removes
+the deterministic advance but cannot remove independent slip: $H_p$
+connects different $(i,l)$ at the same $x$. In general $[V_x,H_p]\ne0$.
+For example, a slip across a change in $a_i$ when the other bit is one
+changes the local contact energy. This permits exchange of energy between
+the two types of motion during a collision without external work.
+
+\paragraph{Incident preparation and channel velocities.}
+Write $q_m=2\pi m/6$, $m=0,\ldots,5$, and $\alpha=(m,n)$. In a lead,
+the pointer eigenenergy and the positive wave number satisfy
+\begin{equation}
+ \epsilon_\alpha=s(4-2\cos q_m-2\cos q_n),\qquad
+ E=\epsilon_\alpha+2t(1-\cos k_\alpha).
+ \label{gr17shell}
+\end{equation}
+Throughout the primary experiment
+$J=t$, $\Delta=2t$, $g=t$, $E=2t$ and thus $E_{\rm tot}=10t$.
+At $s=t/8$, $0\le\epsilon_\alpha\le t$, hence
+$\pi/3\le k_\alpha\le\pi/2$. All 36 internal modes propagate in each
+lead, away from thresholds. The longitudinal velocity
+$v_\alpha=2t\sin k_\alpha$ is positive for incidence from the left;
+the sign reverses in a reflected wave. Indeed the current of an arbitrary
+solution is $2t\,\mathrm{Im}(\psi_x^\dagger\psi_{x+1})$. Thus a
+mode of raw amplitude $1/\sqrt{v_\alpha}$ carries unit incident flux.
+
+Use equal incoherent weights $1/36$ in the \emph{incident flux} basis
+for both orientations, with no wave incident from the right. This denotes
+an equal-flux source, not a thermal source or a coherent sum of amplitudes.
+All its components have the same total energy; they cannot also have the
+same longitudinal momentum when $\epsilon_\alpha$ differs. Output
+channel $\beta$ automatically carries longitudinal energy
+$E-\epsilon_\beta$. The two measured outcomes are the lead at $x\to
+-\infty$ (reflection) and the lead at $x\to+\infty$ (transmission).
+
+\newpage
+\section{Inclusive scattering and the no-slip limit}\label{gr17inclusive}
+Here is a finite boundary problem for all of the on-shell amplitudes.
+Choose a real orthogonal matrix $Q$ of eigenvectors of $H_p$ (real sine
+and cosine combinations are equivalent to the complex Fourier modes).
+Let $H_C$ be Eq.~\eqref{gr17eq}'s Hamiltonian restricted to sites $0$
+through $5$, with both leads removed and without the offset $8J$.
+In the $216$-dimensional contact space, $P$ embeds the left $36$ lead
+modes by $Q$ at site $0$ and the right $36$ modes by $Q$ at site $5$.
+On this combined $72$-dimensional port space put
+\[
+ Z=\operatorname{diag}_{\rm port,\alpha}(e^{\ii k_\alpha}),\qquad
+ \Gamma=\operatorname{diag}_{\rm port,\alpha}(v_\alpha),\qquad
+ D=EI-H_C+tPZP^\dagger.
+\]
+For an incident wave with raw modal amplitudes $u$, the exterior
+neighbor at either endpoint is the outgoing continuation of its boundary
+value plus $(Z^{-1}-Z)u$ in the mode basis. The endpoint Schr\"odinger
+equations therefore give $D\psi=\ii P\Gamma u$.
+The outgoing raw amplitudes are $P^\dagger\psi-u$. Multiplying each
+port amplitude by its own $\sqrt{v_\alpha}$ yields the flux-normalized
+scattering matrix
+\begin{equation}
+ S=-I+\ii\Gamma^{1/2}P^\dagger D^{-1}P\Gamma^{1/2}.
+ \label{gr17S}
+\end{equation}
+The identical formulas at the two ends refer phases to their own
+endpoints. There is no singular inverse here: the imaginary part of
+$D$ is positive at both endpoints in all modes, forcing any null vector
+to vanish at the endpoints. The full-rank spatial hopping then forces
+it to vanish on every interior site in turn.
+
+Let $A=\Gamma^{1/2}P^\dagger D^{-1}P\Gamma^{1/2}$. From
+$D-D^\dagger=\ii P\Gamma P^\dagger$ one has
+$A-A^\dagger=-\ii A^\dagger A$ and hence $S^\dagger S=I$.
+In the real mode basis $D^T=D$, so $S^T=S$; in a complex Fourier basis,
+time reversal also reverses both pointer momenta. For left incidence,
+write $r=S_{LL}$ and $\tau=S_{RL}$. The required inclusive probabilities
+are
+\begin{equation}
+ \overline T=\frac1{36}\tr(\tau^\dagger\tau),\qquad
+ \overline R=\frac1{36}\tr(r^\dagger r),\qquad
+ \overline T+\overline R=1. \label{gr17TR}
+\end{equation}
+The traces sum over \emph{all} outgoing modes in the corresponding
+lead and average over the incident source. Using raw amplitudes instead
+would require weighting each squared element by $v_\beta/v_\alpha$.
+
+\paragraph{Exact recovery and null controls.}
+At $s=0$ all $k_\alpha=\pi/2$, and Eq.~\eqref{gr17eq} decouples into
+the 36 scalar G-R16 equations in the \emph{position} basis $(i,l)$.
+The transmission block in that basis is diagonal with amplitudes
+$\tau_{il}$. The equal-flux source is $I/36$ and the output is traced, so
+any change between position and mode bases leaves Eq.~\eqref{gr17TR}
+unchanged: $\overline T=36^{-1}\sum_{i,l}|\tau_{il}|^2$. This proves
+the exact recovery of both G-R16 fractions in Eq.~\eqref{gr16contrast},
+not just continuity of their difference. For $0\le s\le t/8$ no channel
+crosses a threshold, and the boundary inverse remains nonsingular by
+the endpoint argument above. Taking a fixed eigenbasis of $L_A+L_B$
+all the matrices are continuous (indeed real-analytic near $s=0$).
+Hence $\Delta\overline T(0)=19/1620>0$ guarantees a nonempty interval
+of positive slip with positive contrast. That argument does not say
+how large the interval is; $s=t/8$ is evaluated directly.
+
+If $g=0$, Eq.~\eqref{gr17eq} describes homogeneous leads everywhere:
+$r=0$, $\overline T=1$ and the orientation contrast is exactly zero,
+even with moving pointers. A second null is simultaneous reversal of
+both motifs. The operation $x\mapsto5-x$, $(i,l)\mapsto(-i,-l)$
+maps $a_{i+x}b_{l+x}$ to $a_{5-i-x}b_{5-l-x}$, exactly the contact of
+both reversed words; it preserves $H_p$ and exchanges the two leads.
+By two-port unitarity $\tr(S_{RL}^\dagger S_{RL})=
+\tr(S_{LR}^\dagger S_{LR})$ (subtract the traces of $r^\dagger r$ and
+$rr^\dagger$ from $36$). The inclusive transmission is thus unchanged
+when both words reverse. Neither operation forces equality under reversal
+of B alone.
+
+\paragraph{An energy-resolved diagnostic without changing the two exits.}
+Let $\Pi_e$ project on all modes of pointer energy $e$ in one lead. The
+fraction of the original incident flux leaving with a \emph{different}
+pointer energy, irrespective of exit, is
+\begin{equation}
+ P_{\rm change}=\frac1{36}\sum_{e'\ne e}
+ \left(\|\Pi_{e'}r\Pi_e\|_F^2+
+       \|\Pi_{e'}\tau\Pi_e\|_F^2\right). \label{gr17change}
+\end{equation}
+This is invariant under a change of basis inside degenerate eigenspaces.
+If $\epsilon_\beta\ne\epsilon_\alpha$, the relative kinetic energy
+changes by exactly $-(\epsilon_\beta-\epsilon_\alpha)$. Such an
+event is inelastic for relative motion, not a violation of total-energy
+conservation. Motions at equal pointer energy are possible as well, so
+Eq.~\eqref{gr17change} need not count all position changes.
+
+\paragraph{Fixed-energy result.}
+Summing all final channels by Eq.~\eqref{gr17TR} gives:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+preparation at $s=t/8$ & $\overline T$ & $\overline R$ & $P_{\rm change}$\\
+\midrule
+$(w,w)$   & 0.678058507 & 0.321941493 & 0.324115213\\
+$(w,w^R)$ & 0.686027263 & 0.313972737 & 0.315457907\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inclusive transmission contrast, reversed B minus unreversed B,
+is $+0.0079687565$, or $+0.796876$ percentage points. It survives in
+the presence of internal energy exchange. Which flux supplies the
+contrast? The part of the \emph{total incident flux} transmitted with
+$e'\ne e$ is $0.076490702$ for $(w,w)$ and $0.087725856$ for $(w,w^R)$.
+Its contribution to $\Delta\overline T$ is $+0.011235155$; the
+transmitted part with $e'=e$ instead contributes $-0.003266398$.
+These disjoint groups sum to the measured two-port result, with no
+postselection. Thus keeping only the equal-energy transitions would
+give the wrong sign for the inclusive experiment.
+
+As a check independent of solving the finite contact equations directly,
+Eq.~\eqref{gr17eq} also gives a $72$-dimensional transfer on each link:
+\[
+ \binom{\psi_{x+1}}{\psi_x}=
+ \begin{pmatrix}(2tI+H_p+V_x-EI)/t&-I\\I&0\end{pmatrix}
+ \binom{\psi_x}{\psi_{x-1}} .
+\]
+Multiplication over the six cells and matching to lead modes with
+velocities $v_\alpha$ reproduces the inclusive numbers above.
+A third calculation uses only sites where the two occupations are both one.
+Let $B$ embed these $6\cdot3\cdot3=54$ contact states $(x,i,l)$ into
+the infinite guide, so $V=gBB^\dagger$. In lead mode $\alpha$, the
+outgoing free kernel is
+\[
+ G^+_{0,\alpha}(x,y)=\frac{\exp(\ii k_\alpha|x-y|)}{\ii v_\alpha}.
+\]
+It solves the free difference equation with a unit source at $y$.
+For incoming wave $\phi$, restrict $\psi=\phi+G_0^+ V\psi$ to those
+54 states: $(I-g B^\dagger G_0^+ B)B^\dagger\psi=B^\dagger\phi$.
+Solving here and propagating back to the leads needs no real-space
+boundary matrix or transfer product. After aligning port phases and
+mode bases, each independent calculation agrees with Eq.~\eqref{gr17S}
+entrywise on the full $72\times72$ flux matrix to within
+$4\times10^{-15}$ at this fixture.
+For mode matching and Green-function conventions see
+\href{https://doi.org/10.1103/PhysRevB.72.035450}{Khomyakov et al.};
+the two motifs and the local slipping-cursor model are inputs of this work.
+
+\paragraph{Scope.}
+The motifs are fixed material patterns with mobile internal positions;
+the hopping rate, preparation and registration geometry are inputs.
+The inclusive comparison tests this one energy and this one slip scale.
+It neither treats slip as classical noise nor presumes that all preparations
+or freely running physical clocks exhibit the same contrast. The
+reversal/complement ambiguity of the chosen motif remains.
 \end{document}

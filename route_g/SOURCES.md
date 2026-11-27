@@ -1,7 +1,17 @@
 # Route G sources and interpretation ledger
 
-Ledger updated: 2026-11-28. Current mainline: elastic contact between event
-cycles. Controller calibration is an implementation side branch.
+Ledger updated: 2026-11-28. Current mainline: contact between event cycles
+with mobile internal positions. Controller calibration is an implementation side branch.
+
+## G-R17 Inclusive scattering with sliding internal positions
+
+P. A. Khomyakov et al., [Conductance calculations for quantum wires and
+interfaces: Mode matching and Green's functions](https://doi.org/10.1103/PhysRevB.72.035450)
+gives the tight-binding lead-mode and Green-function methods, including the
+velocity normalization needed for transmission probabilities. The two cycle
+Laplacians, the equal-flux preparation and the fixed s=t/8 experiment are
+Route-G hypotheses, not results from that paper or from Chen. Numerical
+probabilities in G-R17 are calculated, not fitted or measured.
 
 ## G-R16 Six-event contact
 
